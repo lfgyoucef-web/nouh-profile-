@@ -1,0 +1,274 @@
+/* ============ CYBER SIGNAL MAP — NOUH ============
+   Dark hacker theme with gold accents | RTL Arabic
+========== */
+:root {
+  --bg: #050505;
+  --panel: rgba(10, 10, 12, 0.85);
+  --gold: #d4af37;
+  --gold-dim: #b8941e;
+  --gold-glow: rgba(212, 175, 55, 0.35);
+  --text: #e8e8e8;
+  --text-dim: #8a8a8a;
+  --border: rgba(212, 175, 55, 0.25);
+  --radius: 16px;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --fast: 0.28s var(--ease);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+  line-height: 1.7;
+  direction: rtl;
+}
+
+/* ============ Navbar ============ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 14px 20px;
+  background: rgba(5, 5, 5, 0.7);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-tag {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* ============ Hero ============ */
+.hero {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.name {
+  font-size: clamp(48px, 14vw, 110px);
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: -2px;
+  margin-bottom: 12px;
+  line-height: 1;
+  text-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+}
+
+.role {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+.role span {
+  color: var(--gold);
+}
+
+.description {
+  font-size: 15px;
+  color: var(--text-dim);
+  max-width: 320px;
+  margin: 0 auto 32px;
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+/* ============ Buttons ============ */
+.buttons {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s var(--ease);
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+  background: var(--gold);
+  color: #050505;
+  border-color: var(--gold);
+  box-shadow: 0 0 25px var(--gold-glow);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #050505;
+  border: 1px solid var(--gold);
+}
+
+.btn-gold:hover {
+  background: #e8c254;
+  box-shadow: 0 0 35px var(--gold-glow);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* ============ Signal Map Card ============ */
+.signal-card {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 50px;
+  position: relative;
+  z-index: 1;
+}
+
+.signal-inner {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 30px 24px;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+}
+
+.signal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.scan-grid {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px dashed rgba(212, 175, 55, 0.15);
+  border-radius: 12px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.03) 0%, transparent 60%);
+  overflow: hidden;
+}
+
+.canvas-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signal-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 11px;
+  color: var(--gold-dim);
+  letter-spacing: 1px;
+}
+
+/* ============ Footer ============ */
+.site-footer {
+  padding: 30px 20px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.4;
+  border-top: 1px solid var(--border);
+}
+
+/* ============ Animations ============ */
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit {
+  0% { transform: rotate(0deg) translateX(70px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(70px) rotate(-360deg); }
+}
+
+@keyframes scanLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 480px) {
+  .name { font-size: 72px; }
+  .role { font-size: 16px; }
+  .signal-inner { padding: 24px 18px; }
+  .navbar { padding: 12px 16px; }
+  .nav-links { gap: 16px; }
+}
+
+/* Respect motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
